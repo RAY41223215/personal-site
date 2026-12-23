@@ -1,57 +1,55 @@
-python -m http.server 5500<!doctype html>
+<!doctype html>
 <html lang="zh-Hant">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>我的個人網站</title>
+    <meta name="theme-color" content="#101923">
+    <title>感測數據儀表板</title>
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <header class="site-header">
-      <a class="logo" href="#home">我的網站</a>
-      <nav aria-label="主要導覽">
-        <a href="#about">關於我</a>
-        <a href="#projects">作品</a>
-        <a href="#contact">聯絡</a>
-      </nav>
-    </header>
+    <main class="dashboard">
+      <header class="dashboard-header">
+        <a class="brand" href="#" aria-label="感測數據儀表板首頁">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>感測器 <span class="brand-muted">/ DATA</span></span>
+        </a>
+        <span class="live-indicator"><span aria-hidden="true"></span> CSV DATA</span>
+      </header>
 
-    <main>
-      <section class="hero" id="home">
-        <p class="eyebrow">你好，歡迎來到我的網站</p>
-        <h1>我是 <span>你的名字</span></h1>
-        <p class="intro">我正在學習製作網站，這是我的第一個作品。</p>
-        <a class="button" href="#projects">看看我的作品</a>
-      </section>
+      <section class="data-section" aria-labelledby="dashboard-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THINGSPEAK · SENSOR OVERVIEW</p>
+            <h1 id="dashboard-title">感測數據</h1>
+          </div>
+          <p id="data-status" class="data-status" role="status" aria-live="polite">
+            正在讀取 CSV...
+          </p>
+        </div>
 
-      <section class="section" id="about">
-        <h2>關於我</h2>
-        <p>在這裡介紹你自己：你喜歡什麼、正在學什麼，或你的目標是什麼。</p>
-      </section>
+        <div id="metric-cards" class="metric-grid" aria-live="polite"></div>
 
-      <section class="section projects" id="projects">
-        <h2>我的作品</h2>
-        <article class="project-card">
-          <h3>第一個小作品</h3>
-          <p>寫一兩句話介紹你做過或想做的事情。</p>
-        </article>
-        <article class="project-card">
-          <h3>正在學習</h3>
-          <p>例如：HTML、CSS，以及如何讓網頁互動。</p>
-        </article>
-      </section>
-
-      <section class="section contact" id="contact">
-        <h2>聯絡我</h2>
-        <p>想和我聊聊？按下按鈕看看。</p>
-        <button class="button" id="contact-button" type="button">打個招呼</button>
-        <p id="contact-message" aria-live="polite"></p>
+        <section class="history-section" aria-labelledby="history-title">
+          <div class="history-heading">
+            <div>
+              <p class="eyebrow">RAW RECORDS</p>
+              <h2 id="history-title">歷史紀錄</h2>
+            </div>
+            <span class="history-label">CSV</span>
+          </div>
+          <div id="data-table-wrapper" class="data-table-wrapper" hidden>
+            <table class="data-table">
+              <caption>匯入的感測器 CSV 紀錄，依時間由新到舊排列</caption>
+              <thead>
+                <tr id="data-headings"></tr>
+              </thead>
+              <tbody id="data-rows"></tbody>
+            </table>
+          </div>
+        </section>
       </section>
     </main>
-
-    <footer>
-      <p>由我親手製作 · <span id="year"></span></p>
-    </footer>
 
     <script src="script.js"></script>
   </body>
