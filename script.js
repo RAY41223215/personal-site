@@ -70,7 +70,13 @@ function formatTimestamp(value) {
 }
 
 function fieldLabel(header) {
-  return `欄位 ${header.slice(5)}`;
+  const labels = {
+    field1: "溫度",
+    field2: "濕度",
+    field3: "亮度",
+  };
+
+  return labels[header] ?? `欄位 ${header.slice(5)}`;
 }
 
 function createSparkline(values, color, label) {
